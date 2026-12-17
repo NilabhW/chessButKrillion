@@ -32,8 +32,14 @@ export async function dragMove(page: Page, from: string, to: string) {
 }
 
 export async function expectAllPieceImagesLoaded(page: Page) {
-  const broken = await page.locator("[data-piece] img").evaluateAll((imgs) =>
-    (imgs as HTMLImageElement[]).filter((i) => !i.complete || i.naturalWidth === 0).length,
-  );
-  expect(broken).toBe(0);
+  // Images may still be downloading (cold dev server), so poll until settled.
+  await expect
+    .poll(
+      () =>
+        page.locator("[data-piece] img").evaluateAll((imgs) =>
+          (imgs as HTMLImageElement[]).filter((i) => !i.complete || i.naturalWidth === 0).length,
+        ),
+      { message: "piece images that failed to load", timeout: 10_000 },
+    )
+    .toBe(0);
 }

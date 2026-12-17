@@ -26,7 +26,7 @@ test.describe("daily dive prototype", () => {
 
       const result = page.getByRole("region", { name: /result/i });
       await expect(result.getByText(/^correct/i)).toBeVisible();
-      await page.getByRole("button", { name: i < 6 ? /next/i : /see results/i }).click();
+      await page.getByRole("button", { name: i < 6 ? /next position/i : /see results/i }).click();
     }
 
     const results = page.getByRole("region", { name: /dive results/i });

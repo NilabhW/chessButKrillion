@@ -95,7 +95,7 @@ describe("<DiveGame />", () => {
     const { user, container } = await start();
     expect(container.querySelector("[data-square]")!.getAttribute("data-square")).toBe("a8");
     await play(user, container, "a1", "a8");
-    await user.click(screen.getByRole("button", { name: /next/i }));
+    await user.click(screen.getByRole("button", { name: /next position/i }));
     expect(screen.getByText("2 / 3")).toBeInTheDocument();
     expect(container.querySelector("[data-square]")!.getAttribute("data-square")).toBe("h1");
   });
@@ -117,9 +117,9 @@ describe("<DiveGame />", () => {
     const { user, container } = await start();
 
     await play(user, container, "b1", "b8"); // 85
-    await user.click(screen.getByRole("button", { name: /next/i }));
+    await user.click(screen.getByRole("button", { name: /next position/i }));
     await play(user, container, "a8", "a1"); // share 0.5 -> 50
-    await user.click(screen.getByRole("button", { name: /next/i }));
+    await user.click(screen.getByRole("button", { name: /next position/i }));
     await play(user, container, "h1", "h2"); // wrong -> 0
     await user.click(screen.getByRole("button", { name: /see results/i }));
 
@@ -139,7 +139,7 @@ describe("<DiveGame />", () => {
       const p = fixtureDive.prompts[i];
       const [from, to] = [p.accepted[0].uci.slice(0, 2), p.accepted[0].uci.slice(2, 4)];
       await play(user, container, from, to);
-      await user.click(screen.getByRole("button", { name: i < 2 ? /next/i : /see results/i }));
+      await user.click(screen.getByRole("button", { name: i < 2 ? /next position/i : /see results/i }));
     }
     await user.click(screen.getByRole("button", { name: /play again/i }));
     expect(screen.getByRole("button", { name: /start/i })).toBeInTheDocument();

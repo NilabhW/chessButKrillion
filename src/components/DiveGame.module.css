@@ -1,0 +1,209 @@
+/* Functional placeholder styling for the prototype. Visual design is phase 6. */
+.game,
+.panel {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.panel {
+  align-items: center;
+  text-align: center;
+  padding: 24px 16px;
+}
+
+.panelTitle {
+  font-size: 1.5rem;
+}
+
+.board {
+  width: 100%;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.promptHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.promptMeta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  opacity: 0.75;
+  font-variant-numeric: tabular-nums;
+}
+
+.task {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.timer {
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(127, 127, 127, 0.25);
+  overflow: hidden;
+}
+
+.timerFill {
+  height: 100%;
+  background: #739552;
+  transition: width 100ms linear;
+}
+
+.timerFill[data-low] {
+  background: #d9534f;
+}
+
+.confirm {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.yourMove {
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.primary,
+.secondary {
+  font: inherit;
+  padding: 8px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.primary {
+  border: 1px solid #5d7d3f;
+  background: #739552;
+  color: #fff;
+  font-weight: 600;
+}
+
+.secondary {
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+}
+
+.feedback {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(127, 127, 127, 0.3);
+}
+
+.feedback[data-correct="true"] {
+  border-color: #739552;
+}
+
+.feedback[data-correct="false"] {
+  border-color: #d9534f;
+}
+
+.feedbackHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.feedbackTitle {
+  font-size: 1.15rem;
+}
+
+.points {
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.feedbackDetail {
+  font-size: 0.95rem;
+}
+
+.tier {
+  font-weight: 700;
+}
+
+.answers {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.answers li {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: rgba(127, 127, 127, 0.12);
+  font-variant-numeric: tabular-nums;
+}
+
+.answers li[data-yours] {
+  outline: 2px solid #739552;
+}
+
+.answerSan {
+  font-weight: 600;
+}
+
+.answerShare {
+  opacity: 0.75;
+  font-size: 0.85rem;
+}
+
+.yoursTag {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.total {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.totalValue {
+  font-size: 2.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.totalMax {
+  opacity: 0.7;
+}
+
+.results {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.results th,
+.results td {
+  padding: 6px 8px;
+  text-align: left;
+  border-bottom: 1px solid rgba(127, 127, 127, 0.2);
+}
+
+.results td:last-child,
+.results th:last-child {
+  text-align: right;
+}
