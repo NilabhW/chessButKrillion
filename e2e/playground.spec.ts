@@ -8,11 +8,11 @@ import {
   watchConsole,
 } from "./helpers";
 
-test.describe("phase 1 playground", () => {
+test.describe("practice board", () => {
   test("loads without console errors or hydration warnings", async ({ page }) => {
     const problems = watchConsole(page);
-    await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1, name: "Chession" })).toBeVisible();
+    await page.goto("/playground");
+    await expect(page.getByRole("heading", { level: 1, name: "Practice board" })).toBeVisible();
     await expect(page.locator("[data-square]")).toHaveCount(64);
     await expect(page.locator("[data-piece]")).toHaveCount(32);
     await expectAllPieceImagesLoaded(page);
@@ -22,7 +22,7 @@ test.describe("phase 1 playground", () => {
   });
 
   test("plays a move by clicking", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/playground");
     await clickMove(page, "e2", "e4");
     await expect(pieceOn(page, "e4", "wP")).toBeVisible();
     await expect(page.getByText(/black to move/i)).toBeVisible();
@@ -30,7 +30,7 @@ test.describe("phase 1 playground", () => {
 
   test("plays a move by dragging", async ({ page, isMobile }) => {
     test.skip(isMobile, "mouse drag is a desktop interaction");
-    await page.goto("/");
+    await page.goto("/playground");
     await dragMove(page, "g1", "f3");
     await expect(pieceOn(page, "f3", "wN")).toBeVisible();
     await expect(square(page, "g1").locator("[data-piece]")).toHaveCount(0);
@@ -38,14 +38,14 @@ test.describe("phase 1 playground", () => {
 
   test("rejects an illegal drag and keeps the piece home", async ({ page, isMobile }) => {
     test.skip(isMobile, "mouse drag is a desktop interaction");
-    await page.goto("/");
+    await page.goto("/playground");
     await dragMove(page, "e2", "e5");
     await expect(pieceOn(page, "e2", "wP")).toBeVisible();
     await expect(page.getByText(/white to move/i)).toBeVisible();
   });
 
   test("board is square and fits the viewport without horizontal scroll", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/playground");
     const a8 = await square(page, "a8").boundingBox();
     const h1 = await square(page, "h1").boundingBox();
     const width = h1!.x + h1!.width - a8!.x;

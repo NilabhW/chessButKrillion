@@ -12,18 +12,9 @@ import {
   unique,
   uuid,
 } from "drizzle-orm/pg-core";
+import type { AcceptedMove, DiveHistoryEntry } from "@/lib/types";
 
-/** One correct move for a prompt, precomputed by the content pipeline. */
-export type AcceptedMove = {
-  uci: string;
-  san: string;
-  /** Engine evaluation in centipawns from the mover's point of view. */
-  eval: number;
-  /** Pseudo-count used for rarity before real player data exists. */
-  prior: number;
-};
-
-export type DiveHistoryEntry = { diveNumber: number; score: number };
+export type { AcceptedMove, DiveHistoryEntry } from "@/lib/types";
 
 export const dives = pgTable("dives", {
   id: serial("id").primaryKey(),
