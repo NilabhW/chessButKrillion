@@ -16,9 +16,12 @@ export default defineConfig({
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
     { name: "mobile", use: { ...devices["Pixel 7"] } },
   ],
-  // Dev mode so React reports hydration mismatches in the console.
+  // Dev mode by default so React reports hydration mismatches in the console.
+  // E2E_PROD=1 runs against a production build instead.
   webServer: {
-    command: `npx next dev -p ${PORT}`,
+    command: process.env.E2E_PROD
+      ? `npm run build && npx next start -p ${PORT}`
+      : `npx next dev -p ${PORT}`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
