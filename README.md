@@ -24,6 +24,7 @@ npm run dev        # http://localhost:3000
 | `npm test` | Vitest in watch mode |
 | `npm run test:run` | Run the test suite once |
 | `npm run typecheck` | Generate Next route types, then `tsc --noEmit` |
+| `npm run test:e2e` | Playwright browser tests (desktop + mobile Chromium) |
 | `npm run lint` | ESLint |
 | `npm run build` | Production build |
 | `npm run db:generate` / `db:migrate` | Drizzle migrations (needs `DATABASE_URL`, from phase 4) |
