@@ -120,7 +120,7 @@ describe("<DiveGame />", () => {
     await user.click(screen.getByRole("button", { name: /next position/i }));
     await play(user, container, "a8", "a1"); // share 0.5 -> 50
     await user.click(screen.getByRole("button", { name: /next position/i }));
-    await play(user, container, "h1", "h2"); // wrong -> 0
+    await play(user, container, "c3", "c2"); // wrong -> 0
     await user.click(screen.getByRole("button", { name: /see results/i }));
 
     const results = screen.getByRole("region", { name: /dive results/i });
@@ -130,7 +130,7 @@ describe("<DiveGame />", () => {
     expect(rows).toHaveLength(3);
     expect(rows[0]).toHaveTextContent(/Rb8#.*Brilliant.*85/);
     expect(rows[1]).toHaveTextContent(/Ra1#.*Book move.*50/);
-    expect(rows[2]).toHaveTextContent(/Qh2.*Miss.*0/);
+    expect(rows[2]).toHaveTextContent(/Qc2.*Miss.*0/);
   });
 
   it("can be played again from the results screen", async () => {

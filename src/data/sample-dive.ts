@@ -197,33 +197,16 @@ export const sampleDive: Dive = {
     },
     {
       idx: 5,
-      fen: "k7/8/1K6/8/8/6R1/8/7Q w - - 0 1",
+      fen: "k7/8/1K6/8/8/2Q5/8/3R4 w - - 0 1",
       taskType: "mate-in-1",
       taskText: "Deliver checkmate in one move.",
       timeLimitS: 30,
       accepted: [
-        {
-          uci: "h1h8",
-          san: "Qh8#",
-          eval: 100000,
-          prior: 50
-        },
-        {
-          uci: "g3g8",
-          san: "Rg8#",
-          eval: 100000,
-          prior: 35
-        },
-        {
-          uci: "h1b7",
-          san: "Qb7#",
-          eval: 100000,
-          prior: 15
-        }
+        { uci: "c3h8", san: "Qh8#", eval: 100000, prior: 45 },
+        { uci: "d1d8", san: "Rd8#", eval: 100000, prior: 35 },
+        { uci: "c3c8", san: "Qc8#", eval: 100000, prior: 20 },
       ],
-      bestLine: [
-        "h1h8"
-      ]
+      bestLine: ["c3h8"],
     },
     {
       idx: 6,

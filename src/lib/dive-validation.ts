@@ -1,4 +1,5 @@
 import { Chess } from "chess.js";
+import { isLegalPosition } from "./chess";
 import type { Dive, Prompt } from "./types";
 
 export const MIN_ACCEPTED = 3;
@@ -23,6 +24,10 @@ function validatePrompt(prompt: Prompt, position: number): string[] {
   const game = load(prompt.fen);
   if (!game) {
     err("invalid FEN");
+    return errors;
+  }
+  if (!isLegalPosition(prompt.fen)) {
+    err("impossible position: the side not to move is in check");
     return errors;
   }
 

@@ -35,6 +35,11 @@ describe("validateDive", () => {
     );
   });
 
+  it("rejects a position where the side not to move is already in check", () => {
+    const errors = validateDive(withPrompt({ fen: "k7/8/1K6/8/8/6R1/8/7Q w - - 0 1" }), { expectedPrompts: 3 });
+    expect(errors).toContainEqual(expect.stringMatching(/prompt 0: impossible position/));
+  });
+
   it("rejects an illegal accepted move", () => {
     const accepted = [...fixtureDive.prompts[0].accepted, { uci: "a1a9", san: "Ra9", eval: 0, prior: 1 }];
     expect(validateDive(withPrompt({ accepted }), { expectedPrompts: 3 })).toContainEqual(
