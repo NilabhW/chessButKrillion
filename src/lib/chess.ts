@@ -48,6 +48,20 @@ export function legalTargets(fen: string, from: string): Target[] {
   return [...byTarget.values()].sort((a, b) => a.square.localeCompare(b.square));
 }
 
+/**
+ * chess.js accepts some impossible FENs. The one that matters here: the side
+ * that is NOT to move must not be in check (it would mean the previous move
+ * left its own king attacked).
+ */
+export function isLegalPosition(fen: string): boolean {
+  const game = load(fen);
+  if (!game) return false;
+  const mover = game.turn();
+  const opponent = mover === "w" ? "b" : "w";
+  const king = game.findPiece({ type: "k", color: opponent })[0];
+  return !!king && !game.isAttacked(king, mover);
+}
+
 export function checkedKingSquare(fen: string): string | null {
   const game = load(fen);
   if (!game || !game.inCheck()) return null;

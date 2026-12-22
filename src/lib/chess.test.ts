@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   START_FEN,
   checkedKingSquare,
+  isLegalPosition,
   isOwnPiece,
   legalTargets,
   resolveMove,
@@ -114,5 +115,22 @@ describe("resolveMove", () => {
 
   it("supports under-promotion", () => {
     expect(resolveMove(PROMOTION, "a7", "a8", "n")!.uci).toBe("a7a8n");
+  });
+});
+
+describe("isLegalPosition", () => {
+  it("accepts ordinary positions", () => {
+    expect(isLegalPosition(START_FEN)).toBe(true);
+    expect(isLegalPosition(FOOLS_MATE)).toBe(true);
+  });
+
+  it("rejects a position where the side NOT to move is in check", () => {
+    // White queen on h1 already attacks the black king on a8, yet it is White to move.
+    expect(isLegalPosition("k7/8/1K6/8/8/6R1/8/7Q w - - 0 1")).toBe(false);
+    expect(isLegalPosition("4k3/8/8/8/8/8/4R3/4K3 w - - 0 1")).toBe(false);
+  });
+
+  it("rejects unparseable FENs", () => {
+    expect(isLegalPosition("not a fen")).toBe(false);
   });
 });
